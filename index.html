@@ -1,7 +1,8 @@
 <html>
 <body>
+<h1>Testing Feature Flag Manipulation</h1>
 <script>
-fetch("https://sdk.iad-01.braze.com/api/v3/feature_flags/sync", {
+fetch("https://sdk.iad-01.braze.com/api/v3/feature_flags/update", {
   method: "POST",
   headers: {
     "Content-Type": "application/json",
@@ -9,15 +10,37 @@ fetch("https://sdk.iad-01.braze.com/api/v3/feature_flags/sync", {
   },
   body: JSON.stringify({
     api_key: "b0ccdf6d-e3c4-4d49-bb3e-ae352c173c99",
-    time: 1754259084,
-    sdk_version: "5.7.0",
+    feature_flags: [
+      {
+        id: "ab-email-page",
+        enabled: true
+      }
+    ],
     device_id: "f8bb988c-3da4-b805-50ed-ad2b422d4a5e"
   })
 })
 .then(r => r.text())
 .then(data => {
-  console.log("API Response:", data);
-  document.body.innerHTML = "<pre>" + data + "</pre>";
+  document.body.innerHTML += "<pre>Update Response:\n" + data + "</pre>";
+
+  // بعد التحديث، نعمل Fetch تاني علشان نتحقق إذا اتغيرت
+  return fetch("https://sdk.iad-01.braze.com/api/v3/feature_flags/sync", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Braze-Api-Key": "b0ccdf6d-e3c4-4d49-bb3e-ae352c173c99"
+    },
+    body: JSON.stringify({
+      api_key: "b0ccdf6d-e3c4-4d49-bb3e-ae352c173c99",
+      time: 1754259084,
+      sdk_version: "5.7.0",
+      device_id: "f8bb988c-3da4-b805-50ed-ad2b422d4a5e"
+    })
+  });
+})
+.then(r => r.text())
+.then(data => {
+  document.body.innerHTML += "<pre>Updated Flags:\n" + data + "</pre>";
 })
 .catch(err => console.error(err));
 </script>

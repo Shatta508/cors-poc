@@ -1,0 +1,25 @@
+<html>
+<body>
+<script>
+fetch("https://sdk.iad-01.braze.com/api/v3/feature_flags/sync", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "X-Braze-Api-Key": "b0ccdf6d-e3c4-4d49-bb3e-ae352c173c99"
+  },
+  body: JSON.stringify({
+    api_key: "b0ccdf6d-e3c4-4d49-bb3e-ae352c173c99",
+    time: 1754259084,
+    sdk_version: "5.7.0",
+    device_id: "f8bb988c-3da4-b805-50ed-ad2b422d4a5e"
+  })
+})
+.then(r => r.text())
+.then(data => {
+  console.log("API Response:", data);
+  document.body.innerHTML = "<pre>" + data + "</pre>";
+})
+.catch(err => console.error(err));
+</script>
+</body>
+</html>
